@@ -1,31 +1,83 @@
-# ▲ / next-forge
+Got it 👍 You’re asking for the **actual README code** (with image markdown and `/events` path included) so you can copy-paste directly.
+Here’s the **final README.md content with everything in place**:
 
-**Production-grade Turborepo template for Next.js apps.**
+````markdown
+# Mini Event Manager
 
-<div>
-  <img src="https://img.shields.io/npm/dy/next-forge" alt="" />
-  <img src="https://img.shields.io/npm/v/next-forge" alt="" />
-  <img src="https://img.shields.io/github/license/vercel/next-forge" alt="" />
-</div>
+A simple event manager page built using the **Next-Forge Turbo Template**.  
+This app allows users to add, list, search, and delete events – all on the client-side, with optional persistence to `localStorage`.
 
-## Overview
+---
 
-[next-forge](https://github.com/vercel/next-forge) is a [Next.js](https://nextjs.org/) project boilerplate for modern web application. It is designed to be a comprehensive starting point for new apps, providing a solid, opinionated foundation with a minimal amount of configuration.
+## 🚀 Features
+- Add events with **name** and **date**  
+- View events in a clean, mobile-friendly list  
+- Delete events individually  
+- Optional persistence with **localStorage**  
+- Search filter for event names  
+- Styled with **Tailwind CSS** (light + dark theme supported)  
 
-## Getting Started
+---
 
-Clone the repo using:
+## 📂 Setup & Run
 
-```sh
-npx next-forge@latest init
+Clone the repo and navigate to the web app:
+
+```bash
+cd apps/web
+pnpm install
+pnpm dev
+````
+
+The app will be running at:
+👉 [http://localhost:3001](http://localhost:3001)
+
+---
+
+## 📍 Event Manager Page
+
+The event manager page is available at:
+
+```text
+/apps/web/app/[locale]/events/page.tsx
 ```
 
-Then read the [docs](https://www.next-forge.com/docs) for more information.
+And it can be accessed in the browser at:
 
-## Contributors
+👉 `http://localhost:3001/1/events`
 
-<a href="https://github.com/vercel/next-forge/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=vercel/next-forge" />
-</a>
+---
 
-Made with [contrib.rocks](https://contrib.rocks).
+## 📸 Screenshots
+
+### Desktop (Light Theme)
+
+```markdown
+![Desktop Light](./screenshots/lightDesktop.png)
+```
+
+### Desktop (Dark Theme)
+
+```markdown
+![Desktop Dark](./screenshots/darkDesktop.png)
+```
+
+### Mobile UI
+
+```markdown
+![Mobile](./screenshots/mobile.png)
+```
+
+---
+
+## 📝 Notes / Assumptions
+
+* State is managed using `useState` (or `Zustand` alternative).
+* No backend or API calls – client-side only.
+* Clean, responsive UI using **Tailwind CSS**.
+* Works in both **light** and **dark** themes.
+* Compatible with modern browsers.
+
+---
+
+

@@ -1,179 +1,190 @@
-import { basehub as basehubClient, fragmentOn } from 'basehub';
-import { keys } from './keys';
+// export const fragmentOn = () => {
+//   throw new Error("fragmentOn is not available in this build.");
+// };
 
-const basehub = basehubClient({
-  token: keys().BASEHUB_TOKEN,
-});
+// export const basehub = () => {
+//   throw new Error("basehub client is not available.");
+// };
 
-/* -------------------------------------------------------------------------------------------------
- * Common Fragments
- * -----------------------------------------------------------------------------------------------*/
 
-const imageFragment = fragmentOn('BlockImage', {
-  url: true,
-  width: true,
-  height: true,
-  alt: true,
-  blurDataURL: true,
-});
+// import { keys } from './keys';
 
-/* -------------------------------------------------------------------------------------------------
- * Blog Fragments & Queries
- * -----------------------------------------------------------------------------------------------*/
+// // const basehub = basehubClient({
+// //   token: keys().BASEHUB_TOKEN,
+// // });
 
-const postMetaFragment = fragmentOn('PostsItem', {
-  _slug: true,
-  _title: true,
-  authors: {
-    _title: true,
-    avatar: imageFragment,
-    xUrl: true,
-  },
-  categories: {
-    _title: true,
-  },
-  date: true,
-  description: true,
-  image: imageFragment,
-});
+// /* -------------------------------------------------------------------------------------------------
+//  * Common Fragments
+//  * -----------------------------------------------------------------------------------------------*/
 
-const postFragment = fragmentOn('PostsItem', {
-  ...postMetaFragment,
-  body: {
-    plainText: true,
-    json: {
-      content: true,
-      toc: true,
-    },
-    readingTime: true,
-  },
-});
+// const imageFragment = fragmentOn('BlockImage', {
+//   url: true,
+//   width: true,
+//   height: true,
+//   alt: true,
+//   blurDataURL: true,
+// });
 
-export type PostMeta = fragmentOn.infer<typeof postMetaFragment>;
-export type Post = fragmentOn.infer<typeof postFragment>;
+// /* -------------------------------------------------------------------------------------------------
+//  * Blog Fragments & Queries
+//  * -----------------------------------------------------------------------------------------------*/
 
-export const blog = {
-  postsQuery: fragmentOn('Query', {
-    blog: {
-      posts: {
-        items: postMetaFragment,
-      },
-    },
-  }),
+// const postMetaFragment = fragmentOn('PostsItem', {
+//   _slug: true,
+//   _title: true,
+//   authors: {
+//     _title: true,
+//     avatar: imageFragment,
+//     xUrl: true,
+//   },
+//   categories: {
+//     _title: true,
+//   },
+//   date: true,
+//   description: true,
+//   image: imageFragment,
+// });
 
-  latestPostQuery: fragmentOn('Query', {
-    blog: {
-      posts: {
-        __args: {
-          orderBy: '_sys_createdAt__DESC',
-        },
-        item: postFragment,
-      },
-    },
-  }),
+// const postFragment = fragmentOn('PostsItem', {
+//   ...postMetaFragment,
+//   body: {
+//     plainText: true,
+//     json: {
+//       content: true,
+//       toc: true,
+//     },
+//     readingTime: true,
+//   },
+// });
 
-  postQuery: (slug: string) => ({
-    blog: {
-      posts: {
-        __args: {
-          filter: {
-            _sys_slug: { eq: slug },
-          },
-        },
-        item: postFragment,
-      },
-    },
-  }),
+// export type PostMeta = fragmentOn.infer<typeof postMetaFragment>;
+// export type Post = fragmentOn.infer<typeof postFragment>;
 
-  getPosts: async (): Promise<PostMeta[]> => {
-    const data = await basehub.query(blog.postsQuery);
+export const blog={}
 
-    return data.blog.posts.items;
-  },
 
-  getLatestPost: async () => {
-    const data = await basehub.query(blog.latestPostQuery);
+// export const blog = {
+//   postsQuery: fragmentOn('Query', {
+//     blog: {
+//       posts: {
+//         items: postMetaFragment,
+//       },
+//     },
+//   }),
 
-    return data.blog.posts.item;
-  },
+//   latestPostQuery: fragmentOn('Query', {
+//     blog: {
+//       posts: {
+//         __args: {
+//           orderBy: '_sys_createdAt__DESC',
+//         },
+//         item: postFragment,
+//       },
+//     },
+//   }),
 
-  getPost: async (slug: string) => {
-    const query = blog.postQuery(slug);
-    const data = await basehub.query(query);
+//   postQuery: (slug: string) => ({
+//     blog: {
+//       posts: {
+//         __args: {
+//           filter: {
+//             _sys_slug: { eq: slug },
+//           },
+//         },
+//         item: postFragment,
+//       },
+//     },
+//   }),
 
-    return data.blog.posts.item;
-  },
-};
+//   getPosts: async (): Promise<PostMeta[]> => {
+//     const data = await basehub.query(blog.postsQuery);
 
-/* -------------------------------------------------------------------------------------------------
- * Legal Fragments & Queries
- * -----------------------------------------------------------------------------------------------*/
+//     return data.blog.posts.items;
+//   },
 
-const legalPostMetaFragment = fragmentOn('LegalPagesItem', {
-  _slug: true,
-  _title: true,
-  description: true,
-});
+//   getLatestPost: async () => {
+//     const data = await basehub.query(blog.latestPostQuery);
 
-const legalPostFragment = fragmentOn('LegalPagesItem', {
-  ...legalPostMetaFragment,
-  body: {
-    plainText: true,
-    json: {
-      content: true,
-      toc: true,
-    },
-    readingTime: true,
-  },
-});
+//     return data.blog.posts.item;
+//   },
 
-export type LegalPostMeta = fragmentOn.infer<typeof legalPostMetaFragment>;
-export type LegalPost = fragmentOn.infer<typeof legalPostFragment>;
+//   getPost: async (slug: string) => {
+//     const query = blog.postQuery(slug);
+//     const data = await basehub.query(query);
 
-export const legal = {
-  postsQuery: fragmentOn('Query', {
-    legalPages: {
-      items: legalPostFragment,
-    },
-  }),
+//     return data.blog.posts.item;
+//   },
+// };
 
-  latestPostQuery: fragmentOn('Query', {
-    legalPages: {
-      __args: {
-        orderBy: '_sys_createdAt__DESC',
-      },
-      item: legalPostFragment,
-    },
-  }),
+// /* -------------------------------------------------------------------------------------------------
+//  * Legal Fragments & Queries
+//  * -----------------------------------------------------------------------------------------------*/
 
-  postQuery: (slug: string) =>
-    fragmentOn('Query', {
-      legalPages: {
-        __args: {
-          filter: {
-            _sys_slug: { eq: slug },
-          },
-        },
-        item: legalPostFragment,
-      },
-    }),
+// const legalPostMetaFragment = fragmentOn('LegalPagesItem', {
+//   _slug: true,
+//   _title: true,
+//   description: true,
+// });
 
-  getPosts: async (): Promise<LegalPost[]> => {
-    const data = await basehub.query(legal.postsQuery);
+// const legalPostFragment = fragmentOn('LegalPagesItem', {
+//   ...legalPostMetaFragment,
+//   body: {
+//     plainText: true,
+//     json: {
+//       content: true,
+//       toc: true,
+//     },
+//     readingTime: true,
+//   },
+// });
 
-    return data.legalPages.items;
-  },
+// export type LegalPostMeta = fragmentOn.infer<typeof legalPostMetaFragment>;
+// export type LegalPost = fragmentOn.infer<typeof legalPostFragment>;
+export const legal={}
+// export const legal = {
+//   postsQuery: fragmentOn('Query', {
+//     legalPages: {
+//       items: legalPostFragment,
+//     },
+//   }),
 
-  getLatestPost: async () => {
-    const data = await basehub.query(legal.latestPostQuery);
+//   latestPostQuery: fragmentOn('Query', {
+//     legalPages: {
+//       __args: {
+//         orderBy: '_sys_createdAt__DESC',
+//       },
+//       item: legalPostFragment,
+//     },
+//   }),
 
-    return data.legalPages.item;
-  },
+//   postQuery: (slug: string) =>
+//     fragmentOn('Query', {
+//       legalPages: {
+//         __args: {
+//           filter: {
+//             _sys_slug: { eq: slug },
+//           },
+//         },
+//         item: legalPostFragment,
+//       },
+//     }),
 
-  getPost: async (slug: string) => {
-    const query = legal.postQuery(slug);
-    const data = await basehub.query(query);
+//   getPosts: async (): Promise<LegalPost[]> => {
+//     const data = await basehub.query(legal.postsQuery);
 
-    return data.legalPages.item;
-  },
-};
+//     return data.legalPages.items;
+//   },
+
+//   getLatestPost: async () => {
+//     const data = await basehub.query(legal.latestPostQuery);
+
+//     return data.legalPages.item;
+//   },
+
+//   getPost: async (slug: string) => {
+//     const query = legal.postQuery(slug);
+//     const data = await basehub.query(query);
+
+//     return data.legalPages.item;
+//   },
+// };

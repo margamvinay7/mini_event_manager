@@ -6,8 +6,8 @@ import { cn } from '@repo/design-system/lib/utils';
 import { Toolbar } from '@repo/feature-flags/components/toolbar';
 import { getDictionary } from '@repo/internationalization';
 import type { ReactNode } from 'react';
-import { Footer } from './components/footer';
-import { Header } from './components/header';
+// import { Footer } from './components/footer';
+// import { Header } from './components/header';
 
 type RootLayoutProperties = {
   readonly children: ReactNode;
@@ -15,6 +15,12 @@ type RootLayoutProperties = {
     locale: string;
   }>;
 };
+
+export const metadata = {
+title: 'Mini Event Manager',
+description: 'PyCray Assignment – Events page with Add/List/Delete',
+}
+
 
 const RootLayout = async ({ children, params }: RootLayoutProperties) => {
   const { locale } = await params;
@@ -27,13 +33,7 @@ const RootLayout = async ({ children, params }: RootLayoutProperties) => {
       suppressHydrationWarning
     >
       <body>
-        <DesignSystemProvider>
-          <Header dictionary={dictionary} />
-          {children}
-          <Footer />
-        </DesignSystemProvider>
-        <Toolbar />
-        <CMSToolbar />
+       {children}
       </body>
     </html>
   );
