@@ -1,5 +1,4 @@
-Got it 👍 You’re asking for the **actual README code** (with image markdown and `/events` path included) so you can copy-paste directly.
-Here’s the **final README.md content with everything in place**:
+
 
 ````markdown
 # Mini Event Manager
@@ -23,11 +22,17 @@ This app allows users to add, list, search, and delete events – all on the cli
 
 Clone the repo and navigate to the web app:
 
+cd apps/web
+pnpm install
+pnpm dev
+
+````
+
 ```bash
 cd apps/web
 pnpm install
 pnpm dev
-````
+```
 
 The app will be running at:
 👉 [http://localhost:3001](http://localhost:3001)
@@ -44,7 +49,9 @@ The event manager page is available at:
 
 And it can be accessed in the browser at:
 
-👉 `http://localhost:3001/1/events`
+```text
+http://localhost:3001/1/events
+```
 
 ---
 
@@ -52,31 +59,30 @@ And it can be accessed in the browser at:
 
 ### Desktop (Light Theme)
 
-```markdown
+
 ![Desktop Light](./screenshots/lightDesktop.png)
-```
+
 
 ### Desktop (Dark Theme)
 
-```markdown
+
 ![Desktop Dark](./screenshots/darkDesktop.png)
-```
+
 
 ### Mobile UI
 
-```markdown
+
 ![Mobile](./screenshots/mobile.png)
-```
+
 
 ---
 
 ## 📝 Notes / Assumptions
 
-* State is managed using `useState` (or `Zustand` alternative).
+* State is managed using `useState`.
 * No backend or API calls – client-side only.
 * Clean, responsive UI using **Tailwind CSS**.
 * Works in both **light** and **dark** themes.
-* Compatible with modern browsers.
 
 ---
 
